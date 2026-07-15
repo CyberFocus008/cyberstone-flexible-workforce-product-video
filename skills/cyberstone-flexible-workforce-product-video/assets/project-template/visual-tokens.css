@@ -1,0 +1,21 @@
+:root {
+  --cs-bg: #f7fbff;
+  --cs-bg-alt: #eff6ff;
+  --cs-surface: rgba(255, 255, 255, 0.96);
+  --cs-primary: #155eef;
+  --cs-primary-strong: #0b6bff;
+  --cs-accent: #12c7f4;
+  --cs-success: #22c55e;
+  --cs-warning: #ff8a00;
+  --cs-highlight: #f45b93;
+  --cs-text: #101828;
+  --cs-text-muted: #667085;
+  --cs-border: rgba(37, 99, 235, 0.14);
+  --cs-shadow: 0 24px 70px rgba(50, 86, 150, 0.16);
+  --cs-radius-sm: 16px;
+  --cs-radius-md: 22px;
+  --cs-radius-lg: 28px;
+  --cs-font: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --cs-safe-x: 96px;
+  --cs-safe-y: 72px;
+}

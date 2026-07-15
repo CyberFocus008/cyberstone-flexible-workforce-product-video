@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "product": {
+    "name": "",
+    "category": "employee-service-platform",
+    "audience": "",
+    "viewingContext": "",
+    "oneSentenceValue": "",
+    "verifiedCapabilities": []
+  },
+  "video": {
+    "durationSeconds": 45,
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "language": "zh-CN"
+  },
+  "visual": {
+    "mode": "brand-first",
+    "referenceFrames": [],
+    "primaryColor": "",
+    "accentColor": "",
+    "fontFamily": ""
+  },
+  "audio": {
+    "enabled": true,
+    "provider": "",
+    "voiceIdEnvironmentVariable": "",
+    "subtitles": true
+  },
+  "privacy": {
+    "piiReview": "pending",
+    "externalUploadApproved": false,
+    "voiceCloneAuthorized": false
+  },
+  "assumptions": []
+}

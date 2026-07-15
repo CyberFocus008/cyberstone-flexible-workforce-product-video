@@ -1,0 +1,4 @@
+interface:
+  display_name: "CyberStone 企业产品视频"
+  short_description: "稳定制作灵活用工、员工服务与业务流程平台的企业级产品视频"
+  default_prompt: "使用 $cyberstone-flexible-workforce-product-video 帮我规划并制作一支业务逻辑清楚、视觉统一、经过质检的企业级产品介绍视频。"
