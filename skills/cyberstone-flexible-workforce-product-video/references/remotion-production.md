@@ -10,12 +10,15 @@ src/
   components/
   styles/
 public/
+  brand/
   source-assets/
   redacted-assets/
   generated-assets/
 ```
 
 每个场景使用独立组件，最终合成单独注册 composition。需要分段交付时，再注册去除调试标记的 clean composition。
+
+运行 `scripts/install_brand_asset.py --project /path/to/remotion-project`，将内置 `assets/brand/career-international-logo.png` 安装到 `public/brand/`。最终 composition 在所有场景和转场之上挂载一次固定品牌层，具体参数读取 `brand-overlay.md`。
 
 ## 技术基线
 
@@ -24,6 +27,7 @@ public/
 - 不使用 `Math.random()`、当前时间、网络请求结果或不可复现的布局状态。
 - 用 `staticFile()` 引用公开目录资产，避免依赖机器绝对路径。
 - 使用 `visual-tokens.css` 作为颜色、字体、圆角和阴影的唯一来源。
+- 固定品牌层不参与场景切换、缩放或淡入淡出，避免闪烁和位置漂移。
 
 新项目不要先按 1280x720 编写再整体放大。只有遗留工程允许统一 wrapper 缩放，并设置明确的宽高、`transform-origin: top left` 和裁切边界。
 
@@ -54,9 +58,10 @@ public/
 
 1. 渲染每个核心场景的中间状态与完成状态。
 2. 检查标题折行、文字裁切、截图遮挡、滚动空白和图层重叠。
-3. 渲染低码率全片预览，检查节奏和转场。
-4. 加入最终配音和字幕，再渲染正式成片。
-5. 用 `contact_sheet.py` 和 `video_qa.py` 进行最终验证。
+3. 检查首帧、转场中点和片尾的右上角 Logo 是否清晰、稳定且未被遮挡。
+4. 渲染低码率全片预览，检查节奏和转场。
+5. 加入最终配音和字幕，再渲染正式成片。
+6. 用 `contact_sheet.py` 和 `video_qa.py` 进行最终验证。
 
 ## 命名
 

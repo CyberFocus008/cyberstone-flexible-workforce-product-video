@@ -20,7 +20,16 @@
     "referenceFrames": [],
     "primaryColor": "",
     "accentColor": "",
-    "fontFamily": ""
+    "fontFamily": "",
+    "brandOverlay": {
+      "enabled": true,
+      "asset": "brand/career-international-logo.png",
+      "placement": "top-right",
+      "widthAt1920": 220,
+      "rightAt1920": 96,
+      "topAt1080": 72,
+      "opacity": 0.92
+    }
   },
   "audio": {
     "enabled": true,

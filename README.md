@@ -16,6 +16,7 @@
 - 用“业务动作 -> 状态变化 -> 管理价值”组织叙事。
 - 支持品牌优先和 CyberStone 默认两种视觉模式。
 - 内置 45 秒产品片结构，以及 15-180 秒时长规划。
+- 内置高清透明科锐国际 Logo，并按确认规范从首帧到片尾固定显示在右上角。
 - 约束标题折行、截图遮挡、手机滚动空白和片尾突然结束等常见问题。
 - 提供员工数据脱敏、音色克隆授权和第三方服务上传规则。
 - 提供环境预检、接触表、视频规格检查和交付清单脚本。
@@ -51,6 +52,8 @@ $cyberstone-flexible-workforce-product-video
 开始制作前运行：
 
 ```bash
+python3 skills/cyberstone-flexible-workforce-product-video/scripts/install_brand_asset.py \
+  --project /path/to/remotion-project
 python3 skills/cyberstone-flexible-workforce-product-video/scripts/preflight.py \
   --project /path/to/remotion-project
 ```
@@ -61,17 +64,18 @@ python3 skills/cyberstone-flexible-workforce-product-video/scripts/preflight.py 
 skills/cyberstone-flexible-workforce-product-video/
   SKILL.md
   agents/openai.yaml
+  assets/brand/
   assets/project-template/
   references/
   scripts/
 ```
 
-Skill 本体不包含客户截图、真实员工数据、商业字体、音乐或第三方 API 凭证。
+Skill 本体不包含客户截图、真实员工数据、商业字体、音乐或第三方 API 凭证。内置科锐国际 Logo 仅用于经授权的品牌视频制作，其商标权利不随本仓库的 MIT 许可一并授予。
 
 ## 隐私提示
 
 员工服务和人力资源截图可能包含姓名、证件、联系方式、银行账户和工资信息。发送到任何外部图像、语音或视频服务前，必须按照 Skill 中的 `privacy-and-rights.md` 完成脱敏和授权检查。
 
-## License
+## License 与品牌资产
 
-[MIT](LICENSE)
+代码和文档采用 [MIT](LICENSE) 许可。科锐国际 Logo 的使用边界见 [NOTICE](NOTICE)，使用者应先获得品牌所有方授权。

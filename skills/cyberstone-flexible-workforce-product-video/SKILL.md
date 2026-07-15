@@ -19,6 +19,7 @@ description: 为灵活用工、人力运营、外包管理、员工服务、流�
 - 新建或完整改造项目：读取 `references/project-contract.md`。
 - 处理截图、员工数据、外部生成工具、配音或公开交付：读取 `references/privacy-and-rights.md`。
 - 锁定品牌和主视觉：读取 `references/main-visual-standard.md` 与 `references/style-guide.md`。
+- 实现任何正式视频画面：读取 `references/brand-overlay.md`，并为右上角科锐国际 Logo 保留安全区。
 - 使用 Image 2、imagegen 或其他生成式图像工具：读取 `references/generative-assets.md`。
 - 编写或修改 Remotion：读取 `references/remotion-production.md`。
 - 生成配音、克隆音色、混音或字幕：读取 `references/audio-production.md`。
@@ -32,7 +33,7 @@ description: 为灵活用工、人力运营、外包管理、员工服务、流�
 4. **锁定主视觉**：优先使用品牌规范和用户认可的历史样片；没有基准时先做 2-3 张风格帧，再批量生产资产。
 5. **规划叙事与时长**：每个场景只承载一个主动作，旁白、画面状态和转场都写入场景表。
 6. **预生产视觉资产**：为每个核心场景准备真实界面、业务对象、状态变化和必要的生成式视觉资产，并列出重绘项。
-7. **实现画面**：以原生目标分辨率实现场景，统一字体、颜色、圆角、阴影、手机样机和动画曲线。
+7. **实现画面**：以原生目标分辨率实现场景，统一字体、颜色、圆角、阴影、手机样机和动画曲线；在最终合成层持续叠加科锐国际 Logo。
 8. **先审关键帧**：导出开场、各核心场景和片尾的代表帧与接触表；未通过视觉门槛时不要启动完整渲染。
 9. **制作音频**：按场景生成或录制配音，校准停顿和时长，再处理响度、字幕及必要的背景音乐。
 10. **完整质检**：检查视频规格、音轨、时长、黑帧、静音、文字可读性、截图裁切、遮挡和片尾停留。
@@ -41,6 +42,7 @@ description: 为灵活用工、人力运营、外包管理、员工服务、流�
 开始完整制作前运行：
 
 ```bash
+python3 scripts/install_brand_asset.py --project /path/to/remotion-project
 python3 scripts/preflight.py --project /path/to/remotion-project
 ```
 
@@ -80,6 +82,7 @@ python3 scripts/preflight.py --project /path/to/remotion-project
 - 手机屏幕中的内容要持续填满有效区域；滚动后不能留下大面积空白。
 - 浮层、标签和说明不得遮挡截图中的关键按钮、状态和文字。
 - 生成式图像中的品牌名、金额、日期、按钮和中文小字必须由代码或设计工具重绘。
+- 所有正式视频从首帧到片尾持续在右上角显示内置科锐国际 Logo；标题、手机、字幕、转场和装饰不得侵入其安全区。
 
 ## 技术基线
 
@@ -87,6 +90,7 @@ python3 scripts/preflight.py --project /path/to/remotion-project
 - 默认以原生 1920x1080 实现；仅对遗留 1280x720 工程使用统一缩放 wrapper。
 - 用确定性的帧状态驱动动画，不依赖运行时随机数或真实时间。
 - 为每个场景保留干净 composition；最终合成另设 composition。
+- 科锐国际 Logo 只在最终 composition 的顶层叠加一次，避免逐场景重复导致闪烁、位移或转场丢失。
 - 交叉淡入淡出会缩短总时长，场景表中必须记录重叠帧数。
 
 ## 最终验证
@@ -109,5 +113,6 @@ python3 scripts/video_manifest.py /path/to/final-videos --out /path/to/final-vid
 - 隐私或授权状态不明确。
 - 主视觉没有锁定，或核心帧明显属于不同风格。
 - 标题折行、文字裁切、截图遮挡、手机空屏等问题仍存在。
+- 科锐国际 Logo 缺失、变形、裁切、位置漂移、对比不足或被其他元素遮挡。
 - 配音超出画面、片尾过短、音轨缺失或自动质检失败。
 - 交付目录无法明确指出优先观看的最终文件。
