@@ -18,4 +18,8 @@
   --cs-font: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --cs-safe-x: 96px;
   --cs-safe-y: 72px;
+  --cs-brand-logo-width: 220px;
+  --cs-brand-logo-right: 96px;
+  --cs-brand-logo-top: 72px;
+  --cs-brand-logo-opacity: 0.92;
 }

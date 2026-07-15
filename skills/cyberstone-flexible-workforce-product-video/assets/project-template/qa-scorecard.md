@@ -9,8 +9,10 @@
 | Keyframes | Business causality | 0/5 |  |  |
 | Keyframes | Text readability | 0/5 |  |  |
 | Keyframes | Screenshot quality | 0/5 |  |  |
+| Keyframes | Career logo placement and clarity | 0/5 |  |  |
 | Motion | No overlap or clipping | pending |  |  |
 | Motion | Phone scrolling remains filled | pending |  |  |
+| Motion | Career logo remains fixed and visible | pending |  |  |
 | Audio | Voice and subtitles synchronized | pending |  |  |
 | Delivery | Automated QA passed | pending |  |  |
 

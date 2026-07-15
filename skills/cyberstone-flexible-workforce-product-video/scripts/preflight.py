@@ -47,6 +47,15 @@ def check_remotion_project(project: Path) -> tuple[bool, str]:
     return True, ", ".join(remotion_packages)
 
 
+def check_brand_asset(project: Path) -> tuple[bool, str]:
+    asset = project / "public" / "brand" / "career-international-logo.png"
+    if not asset.is_file():
+        return False, f"required brand asset not found: {asset}"
+    if asset.stat().st_size == 0:
+        return False, f"required brand asset is empty: {asset}"
+    return True, str(asset)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, help="Remotion project directory")
@@ -72,6 +81,10 @@ def main() -> int:
         passed, detail = check_remotion_project(project)
         checks.append(
             {"name": "remotion-project", "status": "pass" if passed else "fail", "detail": detail}
+        )
+        passed, detail = check_brand_asset(project)
+        checks.append(
+            {"name": "career-logo", "status": "pass" if passed else "fail", "detail": detail}
         )
 
     failed = [check for check in checks if check["status"] == "fail"]
